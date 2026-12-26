@@ -791,7 +791,7 @@ body.dark-theme.green-theme .result-main,body.dark-theme.green-theme #calculate{
 .theme-button{font-size:12px;border-radius:999px;padding:0 4px}
 .bottom-nav{display:none}
 .vista{padding:16px 14px 32px}
-#menuView button{height:96px;font-size:18px}
+#menuView>button{height:96px;font-size:18px}
 .volver{width:auto;height:40px;margin:0 0 12px;padding:0 16px;background:var(--card);color:var(--text);border:1px solid var(--border);font-size:14px}
 #zResultado .stat{margin-bottom:8px}
 .vac{margin:0;padding-left:18px;font-size:14px;line-height:1.8}
@@ -810,6 +810,41 @@ body.dark-theme.green-theme .result-main,body.dark-theme.green-theme #calculate{
 .lim b{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:999px;background:var(--focus);font-size:13px}
 .bloque>.info{margin-top:14px}
 .lim .dosis{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--primary);font-size:13px}
+/* === Estilo iOS === */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Figtree",sans-serif;--background:#f2f2f7;--primary:#007aff;--primary-dark:#0066d6;--text:#1c1c1e;--muted:#6e6e73;--border:#d1d1d6;--focus:#007aff22}
+body.pink-theme{--primary:#d6246e;--primary-dark:#b81d5e;--focus:#d6246e22}
+body.green-theme{--primary:#248a3d;--primary-dark:#1d7032;--focus:#248a3d22}
+body.dark-theme{--background:#000;--app-bg:#000;--card:#1c1c1e;--stat-bg:#2c2c2e;--input-bg:#2c2c2e;--text:#f2f2f7;--muted:#98989f;--border:#38383a;--primary:#0a84ff;--primary-dark:#64adff}
+body.dark-theme.pink-theme{--primary:#ff5c9d;--primary-dark:#ff85b5}
+body.dark-theme.green-theme{--primary:#30d158;--primary-dark:#5ee07e}
+.card,.login-card{border:0;border-radius:16px}
+.card{padding:18px 16px;margin-bottom:20px}
+.header h1,#menuView+*{letter-spacing:-.8px}
+.header h1{font-weight:700}
+input,select,.access-request-panel textarea{height:46px;border-radius:10px;font-size:17px;background-color:var(--background)}
+body.dark-theme input,body.dark-theme select{background-color:var(--input-bg)}
+.unit{top:13px}.search-icon{top:12px}
+.access-request-panel textarea{height:auto}
+button{border-radius:12px;font-weight:600;letter-spacing:0}
+button:hover{filter:none}
+button:active{opacity:.7;transform:none}
+#menuView{padding-top:8px}
+#menuView>button{height:68px;margin:0;padding:0 18px;display:flex;justify-content:space-between;align-items:center;background:var(--card);color:var(--text);border-radius:0;border-bottom:1px solid var(--border);font-size:17px}
+#menuView>button::after{content:"›";font-size:26px;color:var(--muted);font-weight:400}
+#menuView>button:first-child{border-radius:16px 16px 0 0}
+#menuView>button:last-of-type{border:0;border-radius:0 0 16px 16px}
+.volver{background:none;border:0;color:var(--primary);padding:0;font-size:17px}
+.section-title{font-weight:700}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opciones .opcion{height:44px;margin:0;background:var(--background);color:var(--text);border:2px solid transparent;font-size:15px}
+.opciones .opcion[aria-pressed="true"]{border-color:var(--primary);background:var(--focus)}
+body.dark-theme .opciones .opcion{background:var(--input-bg)}
+body.dark-theme .opciones .opcion[aria-pressed="true"]{border-color:var(--primary)}
+body.yellow-theme{--primary:#946200;--primary-dark:#7a5100;--focus:#f5c40033;--result-bg:#fffbea;--result-border:#fde68a}
+body.dark-theme.yellow-theme{--primary:#ffd60a;--primary-dark:#ffe566;--focus:#ffd60a33;--result-bg:#2c2600;--result-border:#665500}
+body.dark-theme.yellow-theme .result-main,body.dark-theme.yellow-theme #calculate,body.dark-theme.yellow-theme #loginButton,body.dark-theme.yellow-theme #zCalcular,body.dark-theme.yellow-theme #submitAccessRequest{background:#ffd60a;color:#1c1c1e}
+body.dark-theme.yellow-theme .result-main .result-label,body.dark-theme.yellow-theme .result-main .result-volume,body.dark-theme.yellow-theme .result-main .result-frequency{color:#1c1c1e}
+button.no-viable,button.no-viable:disabled{background:#d70015!important;color:#fff!important;opacity:1;cursor:not-allowed;box-shadow:none;font-size:14px}
 </style>
 </head>
 
@@ -1009,7 +1044,7 @@ Acceso protegido mediante Supabase Auth.
 <div class="header-actions">
 
 <div class="version">
-v1.6
+v1.7
 </div>
 
 <button id="logoutButton" class="logout-button" type="button">
@@ -1031,6 +1066,27 @@ Cálculo pediátrico y conversión automática a mL
 <button type="button" data-ir="dosis">💊 Calculadora pediátrica</button>
 <button type="button" data-ir="z">📈 Puntaje Z y percentiles</button>
 <button type="button" data-ir="vac">💉 Calendario de vacunación</button>
+<div style="margin-top:20px">
+<section class="card">
+
+<div class="section-title">
+🎨 Personalizar apariencia
+</div>
+
+<label>Modo</label>
+<div class="opciones dos">
+<button type="button" class="opcion" data-modo="claro">☀️ Claro</button>
+<button type="button" class="opcion" data-modo="oscuro">🌙 Oscuro</button>
+</div>
+<label style="margin-top:14px">Color</label>
+<div class="opciones">
+<button type="button" class="opcion" data-color="pink">🌸 Rosa</button>
+<button type="button" class="opcion" data-color="blue">🔵 Azul</button>
+<button type="button" class="opcion" data-color="green">🟢 Verde</button>
+<button type="button" class="opcion" data-color="yellow">🟡 Amarillo</button>
+</div>
+</section>
+</div>
 </div>
 
 <div id="zView" class="vista hidden">
@@ -1239,6 +1295,22 @@ CALCULAR DOSIS
 
 <section class="card"><details style="margin:0;border:0;padding:0"><summary>🗣️ Laringitis: budesonida (sin cálculo)</summary><div class="info" style="margin-top:10px"><strong>Budesonida nebulizada:</strong> 2 mg, dosis única, si no tolera el corticoide oral. Fuente española (SEUP), sin validar para Argentina.</div></details></section>
 
+<section class="card"><details style="margin:0;border:0;padding:0"><summary>🪱 Oxiuros: albendazol (sin cálculo)</summary><div class="info" style="margin-top:10px"><strong>Albendazol:</strong> 1 a 2 años: 200 mg. Mayores de 2 años: 400 mg. Dosis única, repetir a los 15 días. En embarazo consultar al médico. Fuente española (Comunidad de Madrid), sin validar para Argentina.</div></details></section>
+
+<section class="card"><details style="margin:0;border:0;padding:0"><summary>📘 Vademécum personal: referencia (sin cálculo)</summary><ul class="vac">
+<li><strong>Penicilina benzatínica IM:</strong> sífilis asintomática con riesgo: 50.000 UI/kg, dosis única, máximo 2.400.000 UI. Prevención secundaria de fiebre reumática: menos de 27 kg, 600.000 UI cada 3 a 4 semanas; más de 27 kg, 1.200.000 UI cada 3 a 4 semanas.</li>
+<li><strong>Penicilina G sódica EV:</strong> infecciones leves o moderadas: 100.000 a 150.000 UI/kg/día cada 6 h (máximo 8.000.000 UI/día). Graves: 200.000 a 300.000 UI/kg/día cada 4 h (máximo 24.000.000 UI/día). Meningitis: 300.000 a 400.000 UI/kg/día cada 4 h. Meningitis por estreptococo grupo B: 450.000 a 500.000 UI/kg/día cada 6 h.</li>
+<li><strong>Penicilina V potásica VO:</strong> infecciones sistémicas, menores de 12 años: 40.000 a 80.000 UI/kg/día cada 6 a 8 h (máximo 4.800.000 UI/día); mayores de 12 años: 200.000 a 800.000 UI cada 6 a 8 h. Faringitis, 10 días: 50.000 UI/kg/día cada 8 o 12 h hasta 30 kg; más de 30 kg, 500.000 UI cada 8 h o 750.000 UI cada 12 h.</li>
+<li><strong>Salbutamol:</strong> aerosol 1 a 2 puffs (200 a 400 µg) cada 4 a 8 h, máximo 12 puffs/día. Nebulización: ½ o 1 gota/kg, máximo 5 mg/dosis.</li>
+<li><strong>Adrenalina 1:10.000 (reanimación):</strong> 0,1 a 0,3 mL/kg si no hay respuesta tras 30 segundos de ventilación a presión positiva más 30 segundos de masaje cardíaco.</li>
+</ul><div class="info">Fuente: vademécum personal, sin validar. Las dosis en UI no se calculan en la app. La nota de faringitis anterior (fuente española) y esta difieren: usar la que corresponda a tu protocolo.</div></details></section>
+
+<section class="card"><details style="margin:0;border:0;padding:0"><summary>💉 Adrenalina autoinyectable (sin cálculo)</summary><ul class="vac"><li><strong>10 a 25 kg:</strong> 0,15 mg</li><li><strong>25 a 50 kg:</strong> 0,30 mg</li><li><strong>Más de 50 kg:</strong> 0,50 mg</li></ul><div class="info">Dosis fijas razonables cuando no se puede ajustar a 0,01 mg/kg. Fuente: AEPap (España), sin validar para Argentina.</div></details></section>
+
+<section class="card"><details style="margin:0;border:0;padding:0"><summary>🧴 Escabiosis: permetrina (sin cálculo)</summary><div class="info" style="margin-top:10px"><strong>Permetrina 5% en crema:</strong> aplicar de noche, del cuello a los pies, con cuidado bajo las uñas, genitales externos y entre los dedos. Repetir a los 7 a 14 días. En embarazadas y niños de 2 meses a 2 años, dejar actuar menos tiempo (unas 2 horas). Fuente: Hospital Italiano (Argentina), sin validar.</div></details></section>
+
+<section class="card"><details style="margin:0;border:0;padding:0"><summary>☀️ Vitamina D (sin cálculo)</summary><ul class="vac"><li><strong>Menores de 1 año:</strong> 400 UI por día. Los lactantes amamantados deben recibirla siempre.</li><li><strong>Mayores de 1 año:</strong> 600 UI por día.</li><li><strong>Prematuros:</strong> 400 a 800 UI por día, según la edad.</li></ul><div class="info">Fuente: SAP (Arch Argent Pediatr 2020) y SAP Córdoba, sin validar. Las dosis van en UI y no se calculan en la app.</div></details></section>
+
 <section class="card result" id="result">
 
 <div class="result-main">
@@ -1365,41 +1437,7 @@ Esta herramienta es educativa y no reemplaza la indicación médica.
 </section>
 
 
-<section class="card">
 
-<div class="section-title">
-🎨 Personalizar apariencia
-</div>
-
-<div class="theme-buttons">
-
-<button class="theme-button theme-blue" id="blueTheme">
-🔵 Claro azul
-</button>
-
-<button class="theme-button theme-pink" id="pinkTheme">
-🌸 Claro rosa
-</button>
-
-<button class="theme-button theme-green" id="greenTheme">
-🟢 Claro verde
-</button>
-
-<button class="theme-button theme-dark-blue" id="darkBlueTheme">
-🌑 Oscuro azul
-</button>
-
-<button class="theme-button theme-dark-pink" id="darkPinkTheme">
-🌑🌸 Oscuro rosa
-</button>
-
-<button class="theme-button theme-dark-green" id="darkGreenTheme">
-🌑🟢 Oscuro verde
-</button>
-
-</div>
-
-</section>
 
 
 <section class="card">
@@ -1828,12 +1866,157 @@ showLogin();
 
 const medicines={
 
+difenhidramina:{"name": "Difenhidramina", "indication": "Alergia, urticaria y rinitis · 1 año o más", "type": "mgkgday", "minMonths": 12, "maxDailyMg": 150, "maxDoseMg": 50, "doses": [{"value": 3, "label": "3 mg/kg/día"}, {"value": 4, "label": "4 mg/kg/día"}, {"value": 5, "label": "5 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"jarabe": {"label": "Jarabe", "concentrations": [{"value": 12.5, "label": "12,5 mg / 5 mL"}]}}, "note": "Desde 1 año. Máximo 150 mg/día (SAP) y 50 mg por dosis (vademécum). Sedante. No usar durante una crisis asmática aguda. Fuente: SAP, guías de rinitis alérgica (2023) y urticaria (2021), y vademécum personal; sin validar.", "keywords": ["difenhidramina", "alergia", "urticaria", "rinitis"]},
+clorfeniramina:{"name": "Clorfeniramina", "indication": "Rinitis alérgica · 2 años o más", "type": "mgkgdose", "minMonths": 24, "soloMg": true, "doses": [{"value": 0.04, "label": "0,04 mg/kg/dosis"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Desde 2 años. La SAP no indica máximo diario. Antihistamínico de primera generación (sedante). Fuente: SAP, guía de rinitis alérgica (2023); sin validar.", "keywords": ["clorfeniramina", "rinitis", "alergia"]},
+
+
+hierroAnemia:{"name": "Sulfato ferroso", "indication": "Anemia ferropénica · tratamiento", "type": "mgkgday", "soloMg": true, "doses": [{"value": 3, "label": "3 mg/kg/día"}, {"value": 4, "label": "4 mg/kg/día"}, {"value": 5, "label": "5 mg/kg/día"}, {"value": 6, "label": "6 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}, {"hours": 12, "label": "Cada 12 horas"}, {"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "3 a 6 mg/kg/día en 1 a 3 tomas. Dar media hora antes o dos horas después de las comidas. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+hierroProfTermino:{"name": "Sulfato ferroso", "indication": "Profilaxis · RN de término", "type": "mgkgday", "soloMg": true, "doses": [{"value": 1, "label": "1 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Desde los 2 meses y hasta los 12 meses. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+hierroProfPre1500:{"name": "Sulfato ferroso", "indication": "Profilaxis · pretérmino 1.500 a 2.000 g", "type": "mgkgday", "soloMg": true, "doses": [{"value": 2, "label": "2 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Desde el primer mes y hasta los 18 meses. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+hierroProfPre750:{"name": "Sulfato ferroso", "indication": "Profilaxis · pretérmino 750 a 1.500 g", "type": "mgkgday", "soloMg": true, "doses": [{"value": 3, "label": "3 mg/kg/día"}, {"value": 4, "label": "4 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Durante el primer mes y hasta los 18 meses. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+hierroProfPre750menos:{"name": "Sulfato ferroso", "indication": "Profilaxis · pretérmino menor de 750 g", "type": "mgkgday", "soloMg": true, "doses": [{"value": 5, "label": "5 mg/kg/día"}, {"value": 6, "label": "6 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Durante el primer mes y hasta los 18 meses. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+hierroProfBajoPeso:{"name": "Sulfato ferroso", "indication": "Profilaxis · bajo peso de nacimiento", "type": "mgkgday", "soloMg": true, "doses": [{"value": 1, "label": "1 mg/kg/día"}, {"value": 2, "label": "2 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Durante el primer mes y hasta los 12 a 18 meses. Dosis en mg de hierro elemental. Fuente: SAP, consenso de deficiencia de hierro y anemia ferropénica (2017); sin validar.", "keywords": ["hierro", "sulfato ferroso", "anemia"]},
+
+
+cefadroxiloITU:{"name": "Cefadroxilo", "indication": "Infección urinaria", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 250, "label": "250 mg / 5 mL"}, {"value": 500, "label": "500 mg / 5 mL"}]}}, "note": "30 mg/kg/día cada 12 h. Máximo 2 g/día (guía española). La SAP recomienda no usar estas cefalosporinas en mayores de 2 meses para evitar resistencias, salvo regiones con alta resistencia a TMP-SMX o intolerancia a otros antibióticos. Fuente: SAP, guía de infección urinaria (2022); sin validar.", "keywords": ["cefadroxilo"], "maxDailyMg": 2000},
+cefadroxiloProfilaxis:{"name": "Cefadroxilo", "indication": "Profilaxis de ITU · menores de 2 meses", "type": "mgkgday", "doses": [{"value": 15, "label": "15 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 250, "label": "250 mg / 5 mL"}, {"value": 500, "label": "500 mg / 5 mL"}]}}, "note": "15 mg/kg/día en una dosis diaria, solo en menores de 2 meses. Fuente: SAP, guía de infección urinaria (2022); sin validar.", "keywords": ["cefadroxilo"], "maxMonthsExcl": 2},
+cefadroxiloFaringitis:{"name": "Cefadroxilo", "indication": "Faringitis, amigdalitis e impétigo", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}, {"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 250, "label": "250 mg / 5 mL"}, {"value": 500, "label": "500 mg / 5 mL"}]}}, "note": "30 mg/kg/día, en dosis única o cada 12 h. Faringitis: al menos 10 días. Máximo 2 g/día (guía española). Fuente: prospecto (COFA) y guía española para el máximo; sin validar.", "keywords": ["cefadroxilo"], "maxDailyMg": 2000},
+cefadroxiloPiel:{"name": "Cefadroxilo", "indication": "Infecciones de la piel y anexos (celulitis)", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 250, "label": "250 mg / 5 mL"}, {"value": 500, "label": "500 mg / 5 mL"}]}}, "note": "30 mg/kg/día cada 12 h, 5 a 10 días según evolución. Máximo 2 g/día (guía española). Fuente: prospecto (COFA) y guía española para el máximo; sin validar.", "keywords": ["cefadroxilo"], "maxDailyMg": 2000},
+cefiximaITU:{"name": "Cefixima", "indication": "Infección urinaria por gérmenes resistentes", "type": "mgkgday", "doses": [{"value": 8, "label": "8 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 100, "label": "100 mg / 5 mL"}]}}, "note": "8 mg/kg/día cada 24 h, por vía oral. Máximo 400 mg/día (guía española). No se cargó el esquema con dosis inicial doble. La SAP recomienda no usar estas cefalosporinas en mayores de 2 meses para evitar resistencias, salvo regiones con alta resistencia a TMP-SMX o intolerancia a otros antibióticos. Fuente: SAP, guía de infección urinaria (2022); sin validar.", "keywords": ["cefixima"], "maxDailyMg": 400},
+
+
+ivermectinaEscabiosis:{"name": "Ivermectina", "indication": "Escabiosis (sarna)", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "minKg": 15, "doses": [{"value": 0.2, "label": "0,2 mg/kg (200 µg/kg)"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "En ayunas. Repetir una segunda dosis a los 7 o 15 días. Evitar en menores de 15 kg, embarazadas y madres lactantes. Los comprimidos son de 6 mg. Fuente: Hospital Italiano (Argentina) y guías españolas, sin validar.", "keywords": ["ivermectina", "escabiosis", "sarna"]},
+fluconazolTinea:{"name": "Fluconazol", "indication": "Tiña del cuerpo, del pie o inguinal", "type": "mgkgday", "maxDailyMg": 400, "soloMg": true, "doses": [{"value": 6, "label": "6 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Una vez por día durante 2 a 4 semanas. Máximo 400 mg/día. Uso fuera de indicación en niños; hay pocos datos en menores de 4 años. Ajustar en hepatopatía. No incluye tiña de la cabeza. Fuente: Guía-ABE (España), sin validar para Argentina.", "keywords": ["fluconazol", "tiña", "hongos"]},
+
+
+diazepamIV:{"name": "Diazepam", "indication": "Convulsión · IV", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "maxDoseMg": 10, "doses": [{"value": 0.2, "label": "0,2 mg/kg"}, {"value": 0.3, "label": "0,3 mg/kg"}, {"value": 0.4, "label": "0,4 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "EMERGENCIA con riesgo de depresión respiratoria: monitorizar y tener soporte ventilatorio listo. IV lento. Máximo 10 mg. Fuente mixta (Hospital Notti y guías de España y otros países), sin validar para Argentina.", "keywords": ["diazepam", "convulsion", "status"]},
+diazepamRectal:{"name": "Diazepam", "indication": "Convulsión · rectal", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "maxDoseMg": 10, "doses": [{"value": 0.5, "label": "0,5 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "EMERGENCIA con riesgo de depresión respiratoria: monitorizar y tener soporte ventilatorio listo. Máximo 10 mg (una guía llega a 20 mg). Fuente mixta (Hospital Notti y guías de España y otros países), sin validar para Argentina.", "keywords": ["diazepam", "convulsion", "status"]},
+midazolamIMIN:{"name": "Midazolam", "indication": "Convulsión · IM o intranasal", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "maxDoseMg": 5, "doses": [{"value": 0.2, "label": "0,2 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "EMERGENCIA con riesgo de depresión respiratoria: monitorizar y tener soporte ventilatorio listo. Máximo 5 mg (otras guías usan 10 mg). Intranasal: repartir la dosis entre las dos fosas. Fuente mixta (Hospital Notti y guías de España y otros países), sin validar para Argentina.", "keywords": ["midazolam", "convulsion", "status"]},
+midazolamIV:{"name": "Midazolam", "indication": "Convulsión · IV", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "maxDoseMg": 5, "doses": [{"value": 0.05, "label": "0,05 mg/kg"}, {"value": 0.1, "label": "0,1 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "EMERGENCIA con riesgo de depresión respiratoria: monitorizar y tener soporte ventilatorio listo. Máximo 5 mg. Algunas guías llegan a 0,2 mg/kg. Fuente mixta (Hospital Notti y guías de España y otros países), sin validar para Argentina.", "keywords": ["midazolam", "convulsion", "status"]},
+levetiracetamCarga:{"name": "Levetiracetam", "indication": "Estado epiléptico · dosis de carga IV", "type": "mgkgdose", "dosisUnica": true, "soloMg": true, "maxDoseMg": 4500, "doses": [{"value": 40, "label": "40 mg/kg"}, {"value": 60, "label": "60 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Dosis de carga EV diluida, administrada lentamente (unos 15 minutos). Máximo 4.500 mg. Otra fuente usa 20 a 30 mg/kg (máx. 1.500 mg). Fuente mixta (Hospital Notti y guías de España y otros países), sin validar para Argentina.", "keywords": ["levetiracetam", "convulsion", "status"]},
+
+
+adrenalinaAnafilaxia:{"name": "Adrenalina", "indication": "Anafilaxia · intramuscular", "type": "mgkgdose", "dosisUnica": true, "maxDoseMg": 0.5, "doses": [{"value": 0.01, "label": "0,01 mg/kg"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"injection": {"label": "Ampolla inyectable", "concentrations": [{"value": 1, "label": "1 mg / mL (1:1.000)"}]}}, "note": "EMERGENCIA: administrar de inmediato en la cara anterolateral del muslo y pedir ayuda. Se puede repetir cada 5 a 15 minutos si no responde. Máximo 0,5 mg (0,5 mL); algunas guías usan 0,3 mg en niños. Fuente: AEP y SEUP (España), sin validar para Argentina.", "keywords": ["adrenalina", "anafilaxia"]},
+
+
+azitromicinaMenor6:{"name": "Azitromicina", "indication": "Infección · menores de 6 meses", "type": "mgkgday", "doses": [{"value": 10, "label": "10 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}]}}, "note": "10 mg/kg/día cada 24 h por 5 días. Fuente: vademécum personal; sin validar.", "keywords": ["azitromicina"], "maxMonthsExcl": 6},
+azitromicinaDia1:{"name": "Azitromicina", "indication": "Infección · día 1 (6 meses o más)", "type": "mgkgdose", "doses": [{"value": 10, "label": "10 mg/kg/dosis"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}]}}, "note": "Día 1: 10 mg/kg, máximo 500 mg. Luego seguir con 5 mg/kg/día hasta completar 5 días. Fuente: vademécum personal; sin validar.", "keywords": ["azitromicina"], "dosisUnica": true, "maxDoseMg": 500, "minMonths": 6},
+azitromicinaDia25:{"name": "Azitromicina", "indication": "Infección · días 2 a 5 (6 meses o más)", "type": "mgkgdose", "doses": [{"value": 5, "label": "5 mg/kg/dosis"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}]}}, "note": "5 mg/kg una vez por día, hasta completar 5 días. Fuente: vademécum personal; sin validar.", "keywords": ["azitromicina"], "minMonths": 6},
+azitromicinaFaringitis:{"name": "Azitromicina", "indication": "Faringitis", "type": "mgkgday", "doses": [{"value": 12, "label": "12 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}]}}, "note": "12 mg/kg/día por 5 días. El vademécum no fija máximo: confirmarlo con el médico. Fuente: vademécum personal; sin validar.", "keywords": ["azitromicina"]},
+azitromicinaITS:{"name": "Azitromicina", "indication": "Profilaxis de ITS", "type": "mgkgdose", "doses": [{"value": 20, "label": "20 mg/kg/dosis"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}]}}, "note": "20 mg/kg en dosis única por vía oral. El vademécum no fija máximo. Fuente: vademécum personal; sin validar.", "keywords": ["azitromicina"], "dosisUnica": true},
+aciclovirVaricela:{"name": "Aciclovir", "indication": "Varicela y herpes zóster", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "30 mg/kg/día cada 8 h. Indicado en recién nacidos e inmunocomprometidos. Vías EV y VO. Fuente: vademécum personal; sin validar.", "keywords": ["aciclovir"], "soloMg": true},
+aciclovirEncefalitisMenor12:{"name": "Aciclovir", "indication": "Encefalitis herpética · menores de 12 años", "type": "mgkgday", "doses": [{"value": 60, "label": "60 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "60 mg/kg/día cada 8 h por 21 días. Fuente: vademécum personal; sin validar.", "keywords": ["aciclovir"], "maxMonthsExcl": 144, "soloMg": true},
+aciclovirEncefalitisMayor12:{"name": "Aciclovir", "indication": "Encefalitis herpética · mayores de 12 años", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "30 mg/kg/día cada 8 h por 21 días. Fuente: vademécum personal; sin validar.", "keywords": ["aciclovir"], "minMonths": 144, "soloMg": true},
+benznidazol:{"name": "Benznidazol", "indication": "Enfermedad de Chagas", "type": "mgkgday", "doses": [{"value": 5, "label": "5 mg/kg/día"}, {"value": 10, "label": "10 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Después de las comidas, durante 60 días. Máximo 300 mg/día. Comprimidos de 12,5, 50 y 100 mg. Fuente: vademécum personal; sin validar.", "keywords": ["benznidazol"], "maxDailyMg": 300, "soloMg": true},
+ceftriaxonaITU:{"name": "Ceftriaxona", "indication": "Infección urinaria", "type": "mgkgday", "doses": [{"value": 50, "label": "50 mg/kg/día"}, {"value": 75, "label": "75 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "50 a 75 mg/kg/día cada 24 h, vía IV o IM. Fuente: vademécum personal; sin validar.", "keywords": ["ceftriaxona"], "soloMg": true},
+claritromicinaGeneral:{"name": "Claritromicina", "indication": "Infecciones (general)", "type": "mgkgday", "doses": [{"value": 15, "label": "15 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 125, "label": "125 mg / 5 mL"}, {"value": 250, "label": "250 mg / 5 mL"}]}}, "note": "15 mg/kg/día cada 12 h. En adolescentes 500 mg cada 12 h: se aplicó como tope de 1000 mg/día. Fuente: vademécum personal; sin validar.", "keywords": ["claritromicina"], "maxDailyMg": 1000},
+clindamicinaVO:{"name": "Clindamicina", "indication": "Infecciones · vía oral", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}, {"hours": 8, "label": "Cada 8 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 75, "label": "75 mg / 5 mL"}]}}, "note": "Desde 1 mes y medio. Máximo 1,8 g/día por VO. Osteomielitis: 3 a 6 semanas EV y luego 3 a 6 semanas VO. Fuente: vademécum personal; sin validar.", "keywords": ["clindamicina"], "maxDailyMg": 1800, "minMonths": 1.5},
+clindamicinaEV:{"name": "Clindamicina", "indication": "Infecciones · vía EV", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}, {"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "Desde 1 mes y medio. Máximo 4,8 g/día por EV. Osteomielitis: 3 a 6 semanas EV y luego 3 a 6 semanas VO. Fuente: vademécum personal; sin validar.", "keywords": ["clindamicina"], "maxDailyMg": 4800, "minMonths": 1.5, "soloMg": true},
+dexametasonaDistress:{"name": "Dexametasona", "indication": "Distress respiratorio", "type": "mgkgdose", "doses": [{"value": 0.5, "label": "0,5 mg/kg/dosis"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"injection": {"label": "Solución inyectable", "concentrations": [{"value": 4, "label": "4 mg / mL"}]}}, "note": "0,5 mg/kg/dosis cada 12 h. Presentación de 4 mg/mL supuesta (confirmar). Fuente: vademécum personal; sin validar.", "keywords": ["dexametasona"]},
+eritromicinaGeneral:{"name": "Eritromicina", "indication": "Infecciones (general)", "type": "mgkgday", "doses": [{"value": 40, "label": "40 mg/kg/día"}, {"value": 50, "label": "50 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}, {"hours": 8, "label": "Cada 8 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 200, "label": "200 mg / 5 mL"}, {"value": 250, "label": "250 mg / 5 mL"}]}}, "note": "40 a 50 mg/kg/día cada 6 a 8 h. Máximo 2 g/día. Tomar 30 a 60 minutos antes de comer. Fuente: vademécum personal; sin validar.", "keywords": ["eritromicina"], "maxDailyMg": 2000},
+furosemidaEV:{"name": "Furosemida", "indication": "Lactantes y niños · EV", "type": "mgkgdose", "doses": [{"value": 1, "label": "1 mg/kg/dosis"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}, {"hours": 12, "label": "Cada 12 horas"}], "forms": {"injection": {"label": "Solución inyectable", "concentrations": [{"value": 10, "label": "10 mg / mL (ampolla de 20 mg / 2 mL)"}]}}, "note": "1 mg/kg/dosis cada 6 a 12 h. Neonatos y prematuros no cargados. Fuente: vademécum personal; sin validar.", "keywords": ["furosemida"], "minMonths": 1},
+hidrocortisonaAsma:{"name": "Hidrocortisona", "indication": "Crisis asmática moderada o grave", "type": "mgkgdose", "doses": [{"value": 2, "label": "2 mg/kg/dosis"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "2 mg/kg/dosis EV cada 6 h. Fuente: vademécum personal; sin validar.", "keywords": ["hidrocortisona"], "soloMg": true},
+lorazepamStatus:{"name": "Lorazepam", "indication": "Status epiléptico", "type": "mgkgdose", "doses": [{"value": 0.1, "label": "0,1 mg/kg/dosis"}, {"value": 0.05, "label": "0,05 mg/kg/dosis"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "EV o rectal. Lactantes y niños: 0,1 mg/kg. Máximo 4 mg/dosis. Repetir a los 5 minutos si persiste, según el vademécum. Fuente: vademécum personal; sin validar.", "keywords": ["lorazepam"], "dosisUnica": true, "maxDoseMg": 4, "soloMg": true},
+fenitoinaStatus:{"name": "Difenilhidantoína (fenitoína)", "indication": "Convulsiones · 2.ª línea", "type": "mgkgdose", "doses": [{"value": 20, "label": "20 mg/kg/dosis"}], "frequencies": [{"hours": 24, "label": "Dosis única"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "20 mg/kg/dosis EV en 20 minutos, si persiste después del lorazepam. Fuente: vademécum personal; sin validar.", "keywords": ["difenilhidantoína (fenitoína)"], "dosisUnica": true, "soloMg": true},
+metronidazolAnaerobiosVO:{"name": "Metronidazol", "indication": "Anaerobios · vía oral", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 125, "label": "125 mg / 5 mL"}]}}, "note": "30 mg/kg/día cada 8 h. Máximo 2 g/día por VO. Fuente: vademécum personal; sin validar.", "keywords": ["metronidazol"], "maxDailyMg": 2000},
+metronidazolAnaerobiosEV:{"name": "Metronidazol", "indication": "Anaerobios · vía EV", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"injection": {"label": "Solución inyectable", "concentrations": [{"value": 5, "label": "5 mg / mL (500 mg / 100 mL)"}]}}, "note": "30 mg/kg/día cada 8 h. Máximo 4 g/día por EV. Fuente: vademécum personal; sin validar.", "keywords": ["metronidazol"], "maxDailyMg": 4000},
+metronidazolAmebiasis30:{"name": "Metronidazol", "indication": "Amebiasis y giardia (vademécum)", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 125, "label": "125 mg / 5 mL"}]}}, "note": "30 mg/kg/día cada 8 h por 7 días, descansar 10 y repetir. Difiere de la carga previa (35 a 50 mg/kg/día, fuente española). Tope de 2 g/día aplicado por analogía con anaerobios. Fuente: vademécum personal; sin validar.", "keywords": ["metronidazol"], "maxDailyMg": 2000},
+metronidazolGiardiaTricho:{"name": "Metronidazol", "indication": "Giardia y Trichomonas (vademécum)", "type": "mgkgday", "doses": [{"value": 15, "label": "15 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 125, "label": "125 mg / 5 mL"}]}}, "note": "15 mg/kg/día cada 8 h por 5 días. Tope de 2 g/día por analogía con anaerobios. Fuente: vademécum personal; sin validar.", "keywords": ["metronidazol"], "maxDailyMg": 2000},
+metronidazolCdiff:{"name": "Metronidazol", "indication": "Clostridium difficile", "type": "mgkgday", "doses": [{"value": 30, "label": "30 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 125, "label": "125 mg / 5 mL"}]}}, "note": "30 mg/kg/día cada 6 h. Tope de 2 g/día por analogía con anaerobios. Fuente: vademécum personal; sin validar.", "keywords": ["metronidazol"], "maxDailyMg": 2000},
+metoclopramida:{"name": "Metoclopramida", "indication": "Náuseas y vómitos", "type": "mgkgday", "doses": [{"value": 0.4, "label": "0,4 mg/kg/día"}, {"value": 0.8, "label": "0,8 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "0,4 a 0,8 mg/kg/día cada 6 h. Riesgo de síntomas extrapiramidales. Fuente: vademécum personal; sin validar.", "keywords": ["metoclopramida"], "soloMg": true},
+prednisonaAsma:{"name": "Prednisona", "indication": "Crisis asmática", "type": "mgkgday", "doses": [{"value": 1, "label": "1 mg/kg/día"}, {"value": 2, "label": "2 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}, {"hours": 12, "label": "Cada 12 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "1 a 2 mg/kg/día cada 8 a 12 h. Máximo 40 mg/día. Fuente: vademécum personal; sin validar.", "keywords": ["prednisona"], "maxDailyMg": 40, "soloMg": true},
+tmpSmxGeneral:{"name": "TMP-SMX", "indication": "Infecciones leves a moderadas", "type": "mgkgday", "doses": [{"value": 8, "label": "8 mg/kg/día"}, {"value": 12, "label": "12 mg/kg/día"}], "frequencies": [{"hours": 12, "label": "Cada 12 horas"}], "forms": {"suspension": {"label": "Suspensión oral", "concentrations": [{"value": 40, "label": "40 mg TMP + 200 mg SMX / 5 mL"}]}}, "note": "8 a 12 mg/kg/día cada 12 h. Máximo 320 mg/día. Se asumió que la dosis y el tope son de trimetoprima (el vademécum no lo aclara). Fuente: vademécum personal; sin validar.", "keywords": ["tmp-smx"], "maxDailyMg": 320},
+tmpSmxGrave:{"name": "TMP-SMX", "indication": "Infecciones graves (PCP, meningitis)", "type": "mgkgday", "doses": [{"value": 20, "label": "20 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "20 mg/kg/día cada 6 h. El vademécum no aclara si es de trimetoprima: confirmar. Fuente: vademécum personal; sin validar.", "keywords": ["tmp-smx"], "soloMg": true},
+vancomicinaSepsis:{"name": "Vancomicina", "indication": "Sepsis, bacteriemia, meningitis, artritis séptica", "type": "mgkgday", "doses": [{"value": 60, "label": "60 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "60 mg/kg/día EV cada 6 h. Fuente: vademécum personal; sin validar.", "keywords": ["vancomicina"], "soloMg": true},
+vancomicinaOtras:{"name": "Vancomicina", "indication": "Otras infecciones · EV", "type": "mgkgday", "doses": [{"value": 40, "label": "40 mg/kg/día"}], "frequencies": [{"hours": 8, "label": "Cada 8 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "40 mg/kg/día EV cada 8 h. Fuente: vademécum personal; sin validar.", "keywords": ["vancomicina"], "soloMg": true},
+vancomicinaColitis:{"name": "Vancomicina", "indication": "Colitis pseudomembranosa · VO", "type": "mgkgdose", "doses": [{"value": 10, "label": "10 mg/kg/dosis"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "10 mg/kg/dosis cada 6 h por 10 días. Máximo 125 mg/dosis. En colitis grave o fulminante el máximo es 500 mg/dosis (no cargado). Fuente: vademécum personal; sin validar.", "keywords": ["vancomicina"], "maxDoseMg": 125, "soloMg": true},
+etambutol:{"name": "Etambutol", "indication": "Tuberculosis", "type": "mgkgday", "doses": [{"value": 15, "label": "15 mg/kg/día"}, {"value": 25, "label": "25 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "15 a 25 mg/kg/día cada 24 h. Máximo 1200 mg/dosis. Fuente: vademécum personal; sin validar.", "keywords": ["etambutol"], "maxDoseMg": 1200, "soloMg": true},
+pirazinamida:{"name": "Pirazinamida", "indication": "Tuberculosis", "type": "mgkgday", "doses": [{"value": 25, "label": "25 mg/kg/día"}, {"value": 40, "label": "40 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "25 a 40 mg/kg/día cada 24 h. El vademécum no fija máximo. Fuente: vademécum personal; sin validar.", "keywords": ["pirazinamida"], "soloMg": true},
+ampSulbGeneral:{"name": "Ampicilina + sulbactam", "indication": "Infecciones (general)", "type": "mgkgday", "doses": [{"value": 100, "label": "100 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "100 mg/kg/día EV cada 6 h. Máximo 12 g/día. El vademécum no aclara si la dosis es de ampicilina o de la combinación: confirmar. Fuente: vademécum personal; sin validar.", "keywords": ["ampicilina + sulbactam"], "maxDailyMg": 12000, "soloMg": true},
+ampSulbNeumonia:{"name": "Ampicilina + sulbactam", "indication": "Neumonía", "type": "mgkgday", "doses": [{"value": 200, "label": "200 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "200 mg/kg/día EV cada 6 h por 10 días. Máximo 12 g/día. Confirmar si es dosis de ampicilina. Fuente: vademécum personal; sin validar.", "keywords": ["ampicilina + sulbactam"], "maxDailyMg": 12000, "soloMg": true},
+ampSulbMeningitis:{"name": "Ampicilina + sulbactam", "indication": "Meningitis", "type": "mgkgday", "doses": [{"value": 300, "label": "300 mg/kg/día"}, {"value": 400, "label": "400 mg/kg/día"}], "frequencies": [{"hours": 6, "label": "Cada 6 horas"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "300 a 400 mg/kg/día EV cada 6 h. Máximo 12 g/día. Confirmar si es dosis de ampicilina. Fuente: vademécum personal; sin validar.", "keywords": ["ampicilina + sulbactam"], "maxDailyMg": 12000, "soloMg": true},
+hierroProfilaxis:{"name": "Sulfato ferroso", "indication": "Profilaxis de anemia", "type": "mgkgday", "doses": [{"value": 1, "label": "1 mg/kg/día"}], "frequencies": [{"hours": 24, "label": "Cada 24 horas · 1 toma diaria"}], "forms": {"mg": {"label": "Solo mg (sin conversión a mL)", "concentrations": [{"value": 1, "label": "Sin conversión a mL"}]}}, "note": "1 mg/kg/día. El vademécum no aclara si se expresa en hierro elemental: confirmar. Fuente: vademécum personal; sin validar.", "keywords": ["sulfato ferroso"], "soloMg": true},
+mebendazolAscaris:{"name":"Mebendazol","indication":"Áscaris","type":"fixedAge",
+ageRules:[{minMonths:24,maxMonths:Infinity,dose:100,label:"100 mg · mayores de 2 años",frequency:12}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:100,label:"100 mg / 5 mL"}]}},
+note:"100 mg dos veces por día durante 3 días y repetir a los 15 días. Edad mínima de 2 años tomada del esquema de oxiuros (el vademécum no la indica)."+" Fuente: vademécum personal; sin validar.",keywords:["mebendazol","ascaris"]},
+
+
+cefalexinaITU:{name:"Cefalexina",indication:"Infección urinaria (tratamiento oral)",type:"mgkgday",
+doses:[{value:50,label:"50 mg/kg/día"},{value:100,label:"100 mg/kg/día"}],
+frequencies:[{hours:8,label:"Cada 8 horas"},{hours:6,label:"Cada 6 horas"}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:125,label:"125 mg / 5 mL"},{value:250,label:"250 mg / 5 mL"}]}},
+note:"Rango SAP: 50 a 100 mg/kg/día cada 6 a 8 horas, por 7 días. La guía no fija máximo diario: confirmarlo con el médico. Fuente: SAP, guía de infección urinaria (2022); sin validar.",
+keywords:["cefalexina","infeccion urinaria","itu","cistitis"]},
+
+cefalexinaProfilaxis:{name:"Cefalexina",indication:"Profilaxis de infección urinaria · hasta 2 meses",type:"mgkgday",maxMonthsExcl:3,
+doses:[{value:30,label:"30 mg/kg/día"}],
+frequencies:[{hours:24,label:"Cada 24 horas · 1 toma diaria"}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:125,label:"125 mg / 5 mL"},{value:250,label:"250 mg / 5 mL"}]}},
+note:"Solo hasta los 2 meses de edad: no usar fuera de ese período para evitar resistencias. Fuente: SAP, Comité de Nefrología; sin validar.",
+keywords:["cefalexina","profilaxis","infeccion urinaria","itu"]},
+
+nitrofurantoinaProfilaxis:{name:"Nitrofurantoína",indication:"Profilaxis de infección urinaria · desde 3 meses",type:"mgkgday",minMonths:3,
+doses:[{value:2,label:"2 mg/kg/día"}],
+frequencies:[{hours:24,label:"Cada 24 horas · 1 toma nocturna"}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:25,label:"25 mg / 5 mL"}]}},
+note:"Una toma diaria, de preferencia por la noche. Evitar en infecciones urinarias febriles y con clearance de creatinina menor de 60 ml/min/1,73 m². Fuente: SAP, guía de infección urinaria (2022); sin validar.",
+keywords:["nitrofurantoina","profilaxis","infeccion urinaria","itu"]},
+
+
+omeprazol:{name:"Omeprazol",indication:"Reflujo gastroesofágico, con o sin esofagitis",type:"fixedWeight",capsulas:true,minMonths:12,minKg:10,
+doses:[{value:1,label:"10 mg (10 a 20 kg) · 20 mg (más de 20 kg)"}],
+frequencies:[{hours:24,label:"Cada 24 horas · 1 toma diaria"}],
+forms:{capsula:{label:"Cápsulas",concentrations:[{value:10,label:"Cápsula de 10 mg"}]}},
+note:"Desde 1 año y 10 kg. 10 a 20 kg: 10 mg; más de 20 kg: 20 mg, una vez al día. Si hace falta, el médico puede subir a 20 mg (10 a 20 kg) o 40 mg (más de 20 kg). No incluye lactantes. Fuente: prospecto ANMAT (Disp. 8593/14) y Pediamécum, sin validar.",
+keywords:["omeprazol","reflujo","esofagitis","erge"]},
+
+
+ondansetron:{name:"Ondansetrón",indication:"Vómitos por gastroenteritis",type:"mgkgdose",dosisUnica:true,maxDoseMg:4,minMonths:6,
+doses:[{value:0.15,label:"0,15 mg/kg"}],frequencies:[{hours:24,label:"Dosis única"}],
+forms:{solucion:{label:"Solución oral",concentrations:[{value:0.8,label:"0,8 mg / mL (fórmula magistral)"}]}},
+note:"Desde los 6 meses. Máximo 4 mg. Precaución con QT prolongado, insuficiencia cardíaca o bradicardia. No reemplaza la rehidratación oral. Fuente europea, sin validar para Argentina.",
+keywords:["ondansetron","vomitos","gastroenteritis"]},
+
+
+metronidazolGiardia:{name:"Metronidazol",indication:"Giardiasis",type:"mgkgday",maxDoseMg:250,doses:[{value:15,label:"15 mg/kg/día"}],
+frequencies:[{hours:8,label:"Cada 8 horas"}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:125,label:"125 mg / 5 mL"}]}},
+note:"5 a 7 días. Máximo 250 mg por toma. Fuente española, sin validar para Argentina.",keywords:["metronidazol","parasitos"]},
+metronidazolAmebiasis:{name:"Metronidazol",indication:"Amebiasis con síntomas",type:"mgkgday",maxDoseMg:750,doses:[{value:35,label:"35 mg/kg/día"},{value:50,label:"50 mg/kg/día"}],
+frequencies:[{hours:8,label:"Cada 8 horas"}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:125,label:"125 mg / 5 mL"}]}},
+note:"7 a 10 días. Máximo 750 mg por toma. La amebiasis requiere además un amebicida luminal: confirmar esquema con el médico. Fuente española, sin validar para Argentina.",keywords:["metronidazol","parasitos"]},
+nitazoxanida:{name:"Nitazoxanida",indication:"Giardiasis / criptosporidiosis",type:"fixedAge",
+ageRules:[
+{minMonths:12,maxMonths:47,dose:100,label:"100 mg · 1 a 3 años",frequency:12},
+{minMonths:48,maxMonths:143,dose:200,label:"200 mg · 4 a 11 años",frequency:12},
+{minMonths:144,maxMonths:Infinity,dose:500,label:"500 mg · 12 años o más",frequency:12}
+],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:100,label:"100 mg / 5 mL"}]}},
+note:"3 días, con comida. No estudiada en menores de 1 año. Fuente: CDC y Guía-ABE, sin validar para Argentina.",keywords:["nitazoxanida","giardia","parasitos"]},
+
+
+mebendazolOxiuros:{
+name:"Mebendazol",
+indication:"Oxiuros (enterobiasis)",
+type:"fixedAge",
+dosisUnica:true,
+ageRules:[{minMonths:24,maxMonths:Infinity,dose:100,label:"100 mg · mayores de 2 años",frequency:24}],
+forms:{suspension:{label:"Suspensión oral",concentrations:[{value:100,label:"100 mg / 5 mL"}]}},
+note:"Dosis única y repetir a los 15 días. Solo mayores de 2 años. En embarazo consultar al médico. Fuente española (Comunidad de Madrid), sin validar para Argentina.",
+keywords:["mebendazol","oxiuros","enterobiasis","parasitos"]
+},
+
+
 dexametasonaCrup:{
 name:"Dexametasona",
 indication:"Laringitis (crup)",
 type:"mgkgdose",
 dosisUnica:true,
 maxDoseMg:10,
+maxDailyMg:2000,
+maxDailyMg:2000,
 doses:[{value:0.15,label:"0,15 mg/kg"},{value:0.3,label:"0,3 mg/kg"},{value:0.6,label:"0,6 mg/kg"}],
 frequencies:[{hours:24,label:"Dosis única"}],
 forms:{injection:{label:"Ampolla inyectable",concentrations:[{value:4,label:"4 mg / mL"}]}},
@@ -1885,6 +2068,7 @@ amoxicilinaOMA:{
 name:"Amoxicilina",
 indication:"OMA",
 type:"mgkgday",
+maxDailyMg:1500,
 doses:[
 {value:80,label:"80 mg/kg/día"},
 {value:85,label:"85 mg/kg/día"},
@@ -1988,6 +2172,7 @@ amoxicilinaClavulanatoOMA:{
 name:"Amoxicilina + clavulanato",
 indication:"OMA",
 type:"mgkgday",
+maxDailyMg:1500,
 doses:[
 {value:80,label:"80 mg/kg/día de amoxicilina"}
 ],
@@ -2024,6 +2209,7 @@ amoxicilinaClavulanatoSBA:{
 name:"Amoxicilina + clavulanato",
 indication:"SBA",
 type:"mgkgday",
+maxDailyMg:1500,
 doses:[
 {value:80,label:"80 mg/kg/día de amoxicilina"},
 {value:90,label:"90 mg/kg/día de amoxicilina"}
@@ -2123,6 +2309,7 @@ tmpSmxSBA:{
 name:"TMP-SMX",
 indication:"SBA / 2.ª elección",
 type:"mgkgday",
+maxDailyMg:320,
 doses:[
 {value:6,label:"6 mg/kg/día de trimetoprima"},
 {value:8,label:"8 mg/kg/día de trimetoprima"}
@@ -2197,6 +2384,7 @@ claritromicinaSBA:{
 name:"Claritromicina",
 indication:"SBA / alergia tipo I",
 type:"mgkgday",
+maxDailyMg:1000,
 doses:[
 {value:15,label:"15 mg/kg/día"}
 ],
@@ -2470,6 +2658,7 @@ maxMonths:Infinity,
 components:[
 {
 name:"Eritromicina",
+maxDailyMg:2000,
 dose:40,
 unit:"mg/kg/día",
 frequencyOptions:[{value:6,label:"Cada 6 horas"}],
@@ -2491,6 +2680,7 @@ maxMonths:Infinity,
 components:[
 {
 name:"Claritromicina",
+maxDailyMg:1000,
 dose:15,
 unit:"mg/kg/día",
 frequencyOptions:[{value:24,label:"Cada 24 horas (1 toma diaria)"},{value:12,label:"Cada 12 horas (fraccionado)"}],
@@ -2513,18 +2703,15 @@ type:"mgkgdose",
 keywords:["paracetamol","fiebre","analgesia","antipiresis"],
 routes:{
 oral:{
+maxDailyMg:2600,
+note:"Lactantes y niños: 10 mg/kg/dosis cada 4 a 6 h. Máximo 2,6 g/día. Fuente: vademécum personal, sin validar.",
 label:"VO · Oral",
 doses:[
-{value:10,label:"10 mg/kg/dosis"},
-{value:12.5,label:"12,5 mg/kg/dosis"},
-{value:15,label:"15 mg/kg/dosis"}
+{value:10,label:"10 mg/kg/dosis"}
 ],
 frequencies:[
 {hours:4,label:"Cada 4 horas"},
-{hours:6,label:"Cada 6 horas"},
-{hours:8,label:"Cada 8 horas"},
-{hours:12,label:"Cada 12 horas"},
-{hours:24,label:"Cada 24 horas"}
+{hours:6,label:"Cada 6 horas"}
 ],
 forms:{
 jarabe:{
@@ -2543,6 +2730,7 @@ concentrations:[
 }
 },
 iv:{
+maxDailyMgKg:60,
 label:"EV · Intravenosa",
 type:"ageRoute",
 ageRules:[
@@ -2740,8 +2928,72 @@ note:"💡 Antihistamínico H1 de 2.ª generación."
 
 const medicineGroups={
 
-dexametasona:{label:"Dexametasona",indications:[{value:"dexametasonaCrup",label:"Laringitis (crup)"}]},
-adrenalina:{label:"Adrenalina nebulizada",indications:[{value:"adrenalinaCrup",label:"Laringitis (crup)"}]},
+difenhidramina:{label:"Difenhidramina",indications:[{value:"difenhidramina",label:"Alergia, urticaria y rinitis (1 año o más)"}]},
+clorfeniramina:{label:"Clorfeniramina",indications:[{value:"clorfeniramina",label:"Rinitis alérgica (2 años o más)"}]},
+
+
+cefadroxilo:{label:"Cefadroxilo",indications:[{value:"cefadroxiloITU",label:"Infección urinaria"},{value:"cefadroxiloProfilaxis",label:"Profilaxis ITU (menores de 2 meses)"},{value:"cefadroxiloFaringitis",label:"Faringitis, amigdalitis e impétigo"},{value:"cefadroxiloPiel",label:"Piel y anexos (celulitis)"}]},
+cefixima:{label:"Cefixima",indications:[{value:"cefiximaITU",label:"Infección urinaria (gérmenes resistentes)"}]},
+
+
+ivermectina:{label:"Ivermectina",indications:[{value:"ivermectinaEscabiosis",label:"Escabiosis (sarna)"}]},
+fluconazol:{label:"Fluconazol",indications:[{value:"fluconazolTinea",label:"Tiña del cuerpo, del pie o inguinal"}]},
+
+
+diazepam:{label:"Diazepam",indications:[{value:"diazepamIV",label:"Convulsión · IV"},{value:"diazepamRectal",label:"Convulsión · rectal"}]},
+midazolam:{label:"Midazolam",indications:[{value:"midazolamIMIN",label:"Convulsión · IM o intranasal"},{value:"midazolamIV",label:"Convulsión · IV"}]},
+levetiracetam:{label:"Levetiracetam",indications:[{value:"levetiracetamCarga",label:"Estado epiléptico · dosis de carga IV"}]},
+
+
+aciclovir:{label:"Aciclovir",indications:[{value:"aciclovirVaricela",label:"Varicela y herpes zóster"},{value:"aciclovirEncefalitisMenor12",label:"Encefalitis herpética (menores de 12 años)"},{value:"aciclovirEncefalitisMayor12",label:"Encefalitis herpética (mayores de 12 años)"}]},
+benznidazol:{label:"Benznidazol",indications:[{value:"benznidazol",label:"Enfermedad de Chagas"}]},
+clindamicina:{label:"Clindamicina",indications:[{value:"clindamicinaVO",label:"Infecciones · vía oral"},{value:"clindamicinaEV",label:"Infecciones · vía EV"}]},
+eritromicina:{label:"Eritromicina",indications:[{value:"eritromicinaGeneral",label:"Infecciones (general)"}]},
+furosemida:{label:"Furosemida",indications:[{value:"furosemidaEV",label:"Lactantes y niños · EV"}]},
+hidrocortisona:{label:"Hidrocortisona",indications:[{value:"hidrocortisonaAsma",label:"Crisis asmática moderada o grave"}]},
+lorazepam:{label:"Lorazepam",indications:[{value:"lorazepamStatus",label:"Status epiléptico"}]},
+fenitoina:{label:"Difenilhidantoína (fenitoína)",indications:[{value:"fenitoinaStatus",label:"Convulsiones · 2.ª línea"}]},
+metoclopramida:{label:"Metoclopramida",indications:[{value:"metoclopramida",label:"Náuseas y vómitos"}]},
+prednisona:{label:"Prednisona",indications:[{value:"prednisonaAsma",label:"Crisis asmática"}]},
+vancomicina:{label:"Vancomicina",indications:[{value:"vancomicinaSepsis",label:"Sepsis, bacteriemia, meningitis, artritis séptica"},{value:"vancomicinaOtras",label:"Otras infecciones · EV"},{value:"vancomicinaColitis",label:"Colitis pseudomembranosa · VO"}]},
+etambutol:{label:"Etambutol",indications:[{value:"etambutol",label:"Tuberculosis"}]},
+pirazinamida:{label:"Pirazinamida",indications:[{value:"pirazinamida",label:"Tuberculosis"}]},
+ampSulb:{label:"Ampicilina + sulbactam",indications:[{value:"ampSulbGeneral",label:"Infecciones (general)"},{value:"ampSulbNeumonia",label:"Neumonía"},{value:"ampSulbMeningitis",label:"Meningitis"}]},
+sulfatoFerroso:{label:"Sulfato ferroso",indications:[{value:"hierroAnemia",label:"Anemia ferropénica (tratamiento)"},
+{value:"hierroProfTermino",label:"Profilaxis · RN de término"},
+{value:"hierroProfPre1500",label:"Profilaxis · pretérmino 1.500 a 2.000 g"},
+{value:"hierroProfPre750",label:"Profilaxis · pretérmino 750 a 1.500 g"},
+{value:"hierroProfPre750menos",label:"Profilaxis · pretérmino menor de 750 g"},
+{value:"hierroProfBajoPeso",label:"Profilaxis · bajo peso de nacimiento"},
+{value:"hierroProfilaxis",label:"Profilaxis (vademécum)"}]},
+
+
+cefalexina:{label:"Cefalexina",indications:[{value:"cefalexinaITU",label:"Infección urinaria (tratamiento)"},{value:"cefalexinaProfilaxis",label:"Profilaxis ITU (hasta 2 meses)"}]},
+nitrofurantoina:{label:"Nitrofurantoína",indications:[{value:"nitrofurantoinaProfilaxis",label:"Profilaxis ITU (desde 3 meses)"}]},
+
+
+omeprazol:{label:"Omeprazol",indications:[{value:"omeprazol",label:"Reflujo gastroesofágico (1 año o más)"}]},
+
+
+ondansetron:{label:"Ondansetrón",indications:[{value:"ondansetron",label:"Vómitos por gastroenteritis"}]},
+
+
+metronidazol:{label:"Metronidazol",indications:[{value:"metronidazolGiardia",label:"Giardiasis"},{value:"metronidazolAmebiasis",label:"Amebiasis con síntomas"},
+{value:"metronidazolAnaerobiosVO",label:"Anaerobios · vía oral"},
+{value:"metronidazolAnaerobiosEV",label:"Anaerobios · vía EV"},
+{value:"metronidazolAmebiasis30",label:"Amebiasis y giardia (vademécum)"},
+{value:"metronidazolGiardiaTricho",label:"Giardia y Trichomonas (vademécum)"},
+{value:"metronidazolCdiff",label:"Clostridium difficile"}]},
+nitazoxanida:{label:"Nitazoxanida",indications:[{value:"nitazoxanida",label:"Giardiasis / criptosporidiosis"}]},
+
+
+mebendazol:{label:"Mebendazol",indications:[{value:"mebendazolOxiuros",label:"Oxiuros (enterobiasis)"},
+{value:"mebendazolAscaris",label:"Áscaris"}]},
+
+
+dexametasona:{label:"Dexametasona",indications:[{value:"dexametasonaCrup",label:"Laringitis (crup)"},
+{value:"dexametasonaDistress",label:"Distress respiratorio"}]},
+adrenalina:{label:"Adrenalina",indications:[{value:"adrenalinaCrup",label:"Laringitis (crup) · nebulizada"},{value:"adrenalinaAnafilaxia",label:"Anafilaxia · intramuscular"}]},
 
 
 meprednisona:{
@@ -2781,21 +3033,29 @@ label:"TMP-SMX",
 indications:[
 {value:"tmpSmxSBA", label:"Sinusitis Bacteriana Aguda (SBA)"},
 {value:"tmpSmxOMAR", label:"Profilaxis OMA Recurrente (OMAR)"}
-]
+,
+{value:"tmpSmxGeneral",label:"Infecciones leves a moderadas"},
+{value:"tmpSmxGrave",label:"Infecciones graves (PCP, meningitis)"}]
 },
 
 claritromicina:{
 label:"Claritromicina",
 indications:[
 {value:"claritromicinaSBA", label:"Sinusitis Bacteriana Aguda (SBA)"}
-]
+,
+{value:"claritromicinaGeneral",label:"Infecciones (general)"}]
 },
 
 azitromicina:{
 label:"Azitromicina",
 indications:[
 {value:"azitromicinaSBA", label:"Sinusitis Bacteriana Aguda (SBA)"}
-]
+,
+{value:"azitromicinaMenor6",label:"Infección · menores de 6 meses"},
+{value:"azitromicinaDia1",label:"Infección · día 1 (6 meses o más)"},
+{value:"azitromicinaDia25",label:"Infección · días 2 a 5"},
+{value:"azitromicinaFaringitis",label:"Faringitis"},
+{value:"azitromicinaITS",label:"Profilaxis de ITS"}]
 },
 
 ceftriaxona:{
@@ -2803,7 +3063,8 @@ label:"Ceftriaxona",
 indications:[
 {value:"ceftriaxonaOMA", label:"Otitis Media Aguda (OMA)"},
 {value:"ceftriaxonaSBA", label:"Sinusitis Bacteriana Aguda (SBA)"}
-]
+,
+{value:"ceftriaxonaITU",label:"Infección urinaria"}]
 },
 
 esquemasProtocolos:{
@@ -2911,12 +3172,6 @@ const calculateButton=document.getElementById("calculate");
 const result=document.getElementById("result");
 const regimenResult=document.getElementById("regimenResult");
 
-const blueThemeButton=document.getElementById("blueTheme");
-const pinkThemeButton=document.getElementById("pinkTheme");
-const greenThemeButton=document.getElementById("greenTheme");
-const darkBlueThemeButton=document.getElementById("darkBlueTheme");
-const darkPinkThemeButton=document.getElementById("darkPinkTheme");
-const darkGreenThemeButton=document.getElementById("darkGreenTheme");
 
 
 /* ============================================================
@@ -2927,6 +3182,7 @@ function formatNumber(number){
 if(Number.isInteger(number)){
 return number.toString();
 }
+if(Math.abs(number)<0.1&&number!==0){return number.toFixed(3).replace(/0+$/,"").replace(/\.$/,"");}
 return number.toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1");
 }
 
@@ -2969,7 +3225,7 @@ return medicines[medicineKey];
 
 function populateMedicationSelect(){
 clearSelect(medicationSelect);
-Object.entries(medicineGroups).forEach(([key,group])=>{
+Object.entries(medicineGroups).sort((a,b)=>a[1].label.localeCompare(b[1].label,"es",{sensitivity:"base"})).forEach(([key,group])=>{
 const option=document.createElement("option");
 option.value=key;
 option.textContent=group.label;
@@ -3604,7 +3860,9 @@ frequency=component.frequencyOptions[0].value;
 frequencyLabel=component.frequencyOptions[0].label;
 }
 
-const dailyMg=weight*doseValue;
+let dailyMg=weight*doseValue;
+let topeReg=false;
+if(component.maxDailyMg&&dailyMg>component.maxDailyMg){dailyMg=component.maxDailyMg;topeReg=true;}
 let mgPerDose=null;
 let numberOfDoses=null;
 
@@ -3615,6 +3873,7 @@ mgPerDose=dailyMg/numberOfDoses;
 
 selectedComponents.push({
 ...component,
+topeReg:topeReg,
 doseValue:doseValue,
 dailyMg:dailyMg,
 mgPerDose:mgPerDose,
@@ -3650,6 +3909,7 @@ text+="Frecuencia: "+component.frequencyLabel+"<br>";
 text+="Frecuencia: "+component.frequencyLabel+"<br>";
 }
 text+="Vía: "+component.route;
+if(component.topeReg) text+="<br>⚠️ Se aplicó el máximo de "+formatNumber(component.maxDailyMg)+" mg/día";
 detail.innerHTML=text;
 
 box.appendChild(detail);
@@ -3669,7 +3929,9 @@ formula+=formatNumber(component.dailyMg)+" mg ÷ "+formatNumber(component.number
 }else{
 formula+="Intervalo: "+component.frequencyLabel+"\n";
 }
-formula+="Vía: "+component.route+"\n\n";
+formula+="Vía: "+component.route+"\n";
+if(component.topeReg) formula+="⚠️ Se aplicó el máximo de "+formatNumber(component.maxDailyMg)+" mg/día\n";
+formula+="\n";
 });
 formula+="NOTA:\n"+regimen.note;
 
@@ -3743,25 +4005,42 @@ mgPerDose=dailyMg/numberOfDoses;
 }else if(medicine.type==="mgkgdose"){
 mgPerDose=weight*dose;
 dailyMg=mgPerDose*numberOfDoses;
-}else if(medicine.type==="fixedAge"){
-mgPerDose=dose;
+}else if(medicine.type==="fixedAge"||medicine.type==="fixedWeight"){
+mgPerDose=medicine.type==="fixedWeight"?(weight>20?20:10):dose;
 dailyMg=mgPerDose*numberOfDoses;
 }
 
 if(medicine.minMonths&&!(getAgeMonths()>=medicine.minMonths)){
 result.style.display="none";
-alert("Este esquema es para "+medicine.minMonths/12+" años o más.");
+alert("Este esquema es para "+(medicine.minMonths<12?medicine.minMonths+" meses":medicine.minMonths===12?"1 año":medicine.minMonths/12+" años")+" o más.");
+return;
+}
+if(medicine.maxMonthsExcl&&!(getAgeMonths()<medicine.maxMonthsExcl)){
+result.style.display="none";
+alert("Este esquema es solo para menores de "+medicine.maxMonthsExcl+" meses.");
+return;
+}
+if(medicine.minKg&&weight<medicine.minKg){
+result.style.display="none";
+alert("Este esquema es para "+medicine.minKg+" kg o más.");
 return;
 }
 let topeAplicado=false;
-if(medicine.maxDailyMg&&dailyMg>medicine.maxDailyMg){
+const rutaActual=medicine.routes?medicine.routes[routeSelect.value]:null;
+let maxDia=medicine.maxDailyMg||null;
+if(rutaActual&&rutaActual.maxDailyMg) maxDia=maxDia?Math.min(maxDia,rutaActual.maxDailyMg):rutaActual.maxDailyMg;
+if(rutaActual&&rutaActual.maxDailyMgKg){const t=weight*rutaActual.maxDailyMgKg;maxDia=maxDia?Math.min(maxDia,t):t;}
+let topeTexto="";
+if(maxDia&&dailyMg>maxDia){
 topeAplicado=true;
-dailyMg=medicine.maxDailyMg;
+topeTexto=formatNumber(maxDia)+" mg/día";
+dailyMg=maxDia;
 mgPerDose=dailyMg/numberOfDoses;
 }
 
 if(medicine.maxDoseMg&&mgPerDose>medicine.maxDoseMg){
 topeAplicado=true;
+topeTexto=medicine.maxDoseMg+" mg por dosis";
 mgPerDose=medicine.maxDoseMg;
 dailyMg=mgPerDose*numberOfDoses;
 }
@@ -3777,13 +4056,13 @@ mlPerDose=mgPerDose/mgPerMl;
 const dailyMl=mlPerDose*numberOfDoses;
 const routeLabel=getRouteLabel();
 
-document.getElementById("resultVolume").textContent=formatNumber(mlPerDose)+" mL";
+document.getElementById("resultVolume").textContent=formatNumber(mlPerDose)+(medicine.soloMg?" mg":medicine.capsulas?(mlPerDose===1?" cápsula":" cápsulas"):" mL");
 document.getElementById("resultFrequency").textContent=(routeLabel?routeLabel+" · ":"")+"cada "+hours+" horas";
 document.getElementById("resultMg").textContent=formatNumber(mgPerDose)+" mg";
 document.getElementById("resultTakes").textContent=formatNumber(numberOfDoses)+" dosis/día";
 document.getElementById("resultAge").textContent=getAgeLabel();
 document.getElementById("resultWeight").textContent=formatNumber(weight)+" kg";
-document.getElementById("resultDailyMl").textContent=formatNumber(dailyMl)+" mL/día";
+document.getElementById("resultDailyMl").textContent=formatNumber(dailyMl)+(medicine.soloMg?" mg/día":medicine.capsulas?" cáps/día":" mL/día");
 document.getElementById("resultDailyMg").textContent=formatNumber(dailyMg)+" mg/día";
 
 let formula="Medicamento: "+medicine.name+"\nIndicación: "+medicine.indication+"\n";
@@ -3799,25 +4078,25 @@ formula+="24 ÷ "+hours+" h = "+formatNumber(numberOfDoses)+" dosis/día\n";
 formula+=formatNumber(mgPerDose)+" mg × "+formatNumber(numberOfDoses)+" = "+formatNumber(dailyMg)+" mg/día\n";
 }else{
 formula+="Edad: "+getAgeLabel()+"\n";
-formula+="Dosis correspondiente a la edad = "+formatNumber(mgPerDose)+" mg/dosis\n";
+formula+=(medicine.type==="fixedWeight"?"Dosis correspondiente al peso":"Dosis correspondiente a la edad")+" = "+formatNumber(mgPerDose)+" mg/dosis\n";
 formula+="24 ÷ "+hours+" h = "+formatNumber(numberOfDoses)+" dosis/día\n";
 formula+=formatNumber(mgPerDose)+" mg × "+formatNumber(numberOfDoses)+" = "+formatNumber(dailyMg)+" mg/día\n";
 }
 
 if(formSelect.value==="jarabe"||formSelect.value==="suspension"){
 formula+=formatNumber(concentration)+" mg / 5 mL = "+formatNumber(mgPerMl)+" mg/mL\n";
-}else{
+}else if(!medicine.soloMg){
 formula+=formatNumber(concentration)+" mg/mL\n";
 }
 
-formula+=formatNumber(mgPerDose)+" mg ÷ "+formatNumber(mgPerMl)+" mg/mL = "+formatNumber(mlPerDose)+" mL/dosis";
+formula+=medicine.soloMg?"Sin conversión a mL: la presentación depende de la marca o de la reconstitución. Se muestra la dosis en mg.":formatNumber(mgPerDose)+" mg ÷ "+formatNumber(mgPerMl)+" mg/mL = "+formatNumber(mlPerDose)+(medicine.capsulas?" cápsula(s)/dosis":" mL/dosis");
 
 if(medicine.dosisUnica){
 document.getElementById("resultFrequency").textContent="Dosis única";
 document.getElementById("resultTakes").textContent="Dosis única";
 }
 if(topeAplicado){
-const tope=medicine.maxDoseMg?medicine.maxDoseMg+" mg por dosis":medicine.maxDailyMg+" mg/día";
+const tope=topeTexto;
 formula+="\n\n⚠️ Se aplicó el máximo de "+tope+": los valores finales usan ese tope.";
 document.getElementById("resultFrequency").textContent+=" · tope de "+tope+" aplicado";
 }
@@ -3833,59 +4112,31 @@ result.scrollIntoView({behavior:"smooth",block:"start"});
    ============================================================ */
 
 function setTheme(theme){
-document.body.classList.remove("pink-theme","green-theme","dark-theme");
-if(theme==="pink"){
-document.body.classList.add("pink-theme");
-localStorage.setItem("dosisPediatricaTheme","pink");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#831843");
-}else if(theme==="green"){
-document.body.classList.add("green-theme");
-localStorage.setItem("dosisPediatricaTheme","green");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#166534");
-}else if(theme==="dark-blue"){
-document.body.classList.add("dark-theme");
-localStorage.setItem("dosisPediatricaTheme","dark-blue");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#020617");
-}else if(theme==="dark-pink"){
-document.body.classList.add("dark-theme","pink-theme");
-localStorage.setItem("dosisPediatricaTheme","dark-pink");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#500724");
-}else if(theme==="dark-green"){
-document.body.classList.add("dark-theme","green-theme");
-localStorage.setItem("dosisPediatricaTheme","dark-green");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#052e16");
-}else{
-localStorage.setItem("dosisPediatricaTheme","blue");
-document.querySelector('meta[name="theme-color"]').setAttribute("content","#0f172a");
-}
+const oscuro=theme.startsWith("dark-");
+let color=theme.replace("dark-","");
+if(!["blue","pink","green","yellow"].includes(color)) color="blue";
+document.body.classList.remove("pink-theme","green-theme","yellow-theme","dark-theme");
+if(color!=="blue") document.body.classList.add(color+"-theme");
+if(oscuro) document.body.classList.add("dark-theme");
+temaColor=color; temaOscuro=oscuro;
+try{localStorage.setItem("dosisPediatricaTheme",(oscuro?"dark-":"")+color);}catch(e){}
+document.querySelector('meta[name="theme-color"]').setAttribute("content",oscuro?"#000000":"#f2f2f7");
+document.querySelectorAll("[data-modo]").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.modo==="oscuro")===oscuro));
+document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.color===color));
 }
 
-blueThemeButton.addEventListener("click",()=>setTheme("blue"));
-pinkThemeButton.addEventListener("click",()=>setTheme("pink"));
-greenThemeButton.addEventListener("click",()=>setTheme("green"));
-darkBlueThemeButton.addEventListener("click",()=>setTheme("dark-blue"));
-darkPinkThemeButton.addEventListener("click",()=>setTheme("dark-pink"));
-darkGreenThemeButton.addEventListener("click",()=>setTheme("dark-green"));
+let temaColor="blue", temaOscuro=false;
+document.querySelectorAll("[data-modo]").forEach(x=>x.addEventListener("click",()=>setTheme((x.dataset.modo==="oscuro"?"dark-":"")+temaColor)));
+document.querySelectorAll("[data-color]").forEach(x=>x.addEventListener("click",()=>setTheme((temaOscuro?"dark-":"")+x.dataset.color)));
 
 
 /* ============================================================
    INICIO
    ============================================================ */
 
-const savedTheme=localStorage.getItem("dosisPediatricaTheme");
-if(savedTheme==="pink"){
-setTheme("pink");
-}else if(savedTheme==="green"){
-setTheme("green");
-}else if(savedTheme==="dark-blue"){
-setTheme("dark-blue");
-}else if(savedTheme==="dark-pink"){
-setTheme("dark-pink");
-}else if(savedTheme==="dark-green"){
-setTheme("dark-green");
-}else{
-setTheme("blue");
-}
+let temaGuardado="blue";
+try{temaGuardado=localStorage.getItem("dosisPediatricaTheme")||"blue";}catch(e){}
+setTheme(temaGuardado);
 
 populateMedicationSelect();
 populatePathologySelect(medicationSelect.value);
@@ -3972,5 +4223,38 @@ zRes.classList.remove("hidden");
 });
 </script>
 
+<script>
+/* === BOTÓN BLOQUEADO SI NO ES VIABLE POR EDAD O PESO === */
+function motivoNoViable(){
+const m=getCurrentMedicine();
+if(!m) return null;
+const am=getAgeMonths();
+if(am===null) return null;
+if(m.type==="regimen"){
+const r=getCurrentRegimen();
+if(r&&r.minMonths!==undefined&&(am<r.minMonths||am>r.maxMonths)) return "edad fuera del esquema";
+return null;
+}
+if(m.minMonths&&am<m.minMonths) return "edad menor a la mínima";
+if(m.maxMonthsExcl&&am>=m.maxMonthsExcl) return "edad mayor a la máxima";
+const w=parseFloat(weightInput.value);
+if(m.minKg&&w<m.minKg) return "peso menor al mínimo";
+if(m.routes){
+const route=m.routes[routeSelect.value];
+if(route&&route.type==="ageRoute"&&!route.ageRules.find(r=>am>=r.minMonths&&am<Math.floor(r.maxMonths)+1)) return "edad fuera del esquema";
+}
+if(m.type==="fixedAge"&&getAgeRules(m).length===0) return "edad fuera del esquema";
+return null;
+}
+function actualizarBotonCalcular(){
+const motivo=motivoNoViable();
+calculateButton.disabled=!!motivo;
+calculateButton.classList.toggle("no-viable",!!motivo);
+calculateButton.textContent=motivo?"⛔ NO VIABLE: "+motivo.toUpperCase():"CALCULAR DOSIS";
+if(motivo){result.style.display="none";regimenResult.style.display="none";}
+}
+["input","change","click"].forEach(e=>document.addEventListener(e,()=>setTimeout(actualizarBotonCalcular,0)));
+actualizarBotonCalcular();
+</script>
 </body>
 </html>
